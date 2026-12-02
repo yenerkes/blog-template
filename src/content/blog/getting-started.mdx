@@ -1,0 +1,70 @@
+---
+title: "Getting started with this blog template"
+description: "How to add MDX posts, customize branding, and mount the blog at /blog inside your Next.js app."
+date: "2026-11-20"
+tags:
+  - getting started
+  - next.js
+  - mdx
+category: "Setup Guide"
+featured: false
+cover: "/blog/covers/default.svg"
+relatedSlugs:
+  - example-comparison
+author:
+  name: "Editorial Team"
+  avatar: "/blog/logo-icon.svg"
+---
+
+You are reading a file from `src/content/blog`. Each MDX file becomes a route at `/blog/[slug]`.
+
+## What you get out of the box
+
+The template mirrors the layout patterns of modern product blogs:
+
+- A **hero** and **tag filters** on the index page
+- **Featured** posts with a large horizontal card
+- **Search** with `Ctrl+K` / `⌘K`
+- Article pages with **table of contents**, **sidebar**, and **related posts**
+
+## Customize branding
+
+Open `src/config/blog.config.ts` and update site name, colors, CTA links, and footer URLs. You should not need to touch components for a typical rebrand.
+
+## Add a new post
+
+1. Create `src/content/blog/your-slug.mdx`
+2. Fill in frontmatter (title, description, date, tags)
+3. Run `npm run dev` and open `/blog/your-slug`
+
+### Frontmatter example
+
+```yaml
+title: "My first post"
+description: "Short summary for cards and SEO."
+date: "2026-12-01"
+tags: ["product", "growth"]
+featured: false
+```
+
+## Embed in an existing app
+
+Copy these folders into your project:
+
+| From | To |
+|------|-----|
+| `src/app/blog` | `src/app/blog` |
+| `src/components/blog` | `src/components/blog` |
+| `src/lib/blog` | `src/lib/blog` |
+| `src/config/blog.config.ts` | `src/config/blog.config.ts` |
+| `src/content/blog` | `src/content/blog` |
+| `public/blog` | `public/blog` |
+
+Merge font variables from `src/app/layout.tsx` and `@theme` tokens from `globals.css`.
+
+<InlineCta
+  title="Ready to ship your blog?"
+  description="Fork this template, point blog.config at your product, and publish your first guide."
+  buttonLabel="View on GitHub"
+  buttonHref="/blog"
+/>

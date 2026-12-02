@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blog-bg: #fcfcfa;
+  --color-blog-accent: #ff4f00;
+  --color-blog-accent-muted: #fff0e8;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-blog-bg text-neutral-900 antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .blog-prose {
+    @apply max-w-none text-[17px] leading-[1.75] text-neutral-700;
+    font-family: var(--font-sans);
+  }
+
+  .blog-prose h2 {
+    @apply mt-12 scroll-mt-28 font-display text-2xl font-bold tracking-tight text-neutral-900;
+  }
+
+  .blog-prose h3 {
+    @apply mt-8 scroll-mt-28 font-display text-xl font-semibold text-neutral-900;
+  }
+
+  .blog-prose p {
+    @apply my-5;
+  }
+
+  .blog-prose a {
+    @apply font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-2 hover:decoration-blog-accent;
+  }
+
+  .blog-prose ul {
+    @apply my-5 list-disc space-y-2 pl-6;
+  }
+
+  .blog-prose ol {
+    @apply my-5 list-decimal space-y-2 pl-6;
+  }
+
+  .blog-prose li {
+    @apply text-neutral-700;
+  }
+
+  .blog-prose strong {
+    @apply font-semibold text-neutral-900;
+  }
+
+  .blog-prose blockquote {
+    @apply border-l-4 border-blog-accent pl-4 font-serif text-lg text-neutral-800;
+  }
+
+  .blog-prose code {
+    @apply rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.9em] text-neutral-800;
+  }
+
+  .blog-prose pre {
+    @apply overflow-x-auto rounded-2xl border border-neutral-200 bg-neutral-950 p-4 text-sm text-neutral-100;
+  }
+
+  .blog-prose pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .blog-pill {
+    @apply inline-flex items-center rounded-full border border-neutral-200 bg-white px-3 py-1 text-sm text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-900;
+  }
+
+  .blog-pill-active {
+    @apply border-neutral-900 bg-neutral-900 text-white hover:border-neutral-900 hover:text-white;
+  }
+}
