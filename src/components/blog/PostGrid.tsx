@@ -6,7 +6,7 @@ export function PostGrid({ posts, excludeSlug }: { posts: PostMeta[]; excludeSlu
   const items = excludeSlug ? posts.filter((p) => p.slug !== excludeSlug) : posts;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="blog-container">
       <h2 className="font-display text-xl font-bold text-neutral-900">
         {blogConfig.index.latestSectionTitle}
       </h2>

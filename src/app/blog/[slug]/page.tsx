@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleFooterCta } from "@/components/blog/ArticleFooterCta";
 import { ArticleHeader } from "@/components/blog/ArticleHeader";
-import { ArticleSidebar } from "@/components/blog/ArticleSidebar";
+import { ArticleLeftRail } from "@/components/blog/ArticleLeftRail";
+import { ArticleRightRail } from "@/components/blog/ArticleRightRail";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { TopicTags } from "@/components/blog/TopicTags";
+import { ArticleSidebar } from "@/components/blog/ArticleSidebar";
 import { blogConfig } from "@/config/blog.config";
 import { renderMdx } from "@/lib/blog/mdx";
 import {
@@ -13,7 +15,6 @@ import {
   getPostBySlug,
   getRelatedPosts,
 } from "@/lib/blog/posts";
-import { extractTocFromMdx } from "@/lib/blog/toc";
 
 type Params = Promise<{ slug: string }>;
 
@@ -61,28 +62,28 @@ export default async function BlogPostPage({ params }: { params: Params }) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const { content } = await renderMdx(post.content);
-  const toc = extractTocFromMdx(post.content);
+  const { content, headings } = await renderMdx(post.content);
   const related = getRelatedPosts(post, 3);
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)_260px]">
-        <div className="hidden lg:block">
-          <TableOfContents items={toc} />
-        </div>
+    <article className="blog-container py-8 lg:py-10">
+      <TableOfContents items={headings} variant="mobile" />
 
-        <div>
+      <div className="grid items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_280px] xl:gap-12">
+        <ArticleLeftRail items={headings} />
+
+        <div className="min-w-0 flex-1">
           <ArticleHeader post={post} />
-          <div className="blog-prose mt-10">{content}</div>
+          <div className="blog-prose mt-8">{content}</div>
           <TopicTags tags={post.tags ?? []} />
           <ArticleFooterCta />
-          <RelatedPosts posts={related} />
+          <div className="mt-10 space-y-8 xl:hidden">
+            <ArticleSidebar post={post} compact />
+            <RelatedPosts posts={related} />
+          </div>
         </div>
 
-        <div className="hidden lg:block">
-          <ArticleSidebar post={post} />
-        </div>
+        <ArticleRightRail related={related} />
       </div>
     </article>
   );

@@ -15,7 +15,7 @@ WriteStack blog arayüzünden **ilham alınmış**, mevcut **Next.js App Router*
 ## Gereksinimler
 
 - Node.js 20+
-- Next.js 15 (App Router)
+- Next.js 16 (App Router)
 - Tailwind CSS 4
 
 ## Hızlı başlangıç (demo)
@@ -52,7 +52,7 @@ npm start
 Projenize ekleyin:
 
 ```bash
-npm install gray-matter next-mdx-remote reading-time remark-gfm rehype-slug
+npm install yaml next-mdx-remote reading-time remark-gfm rehype-slug github-slugger
 ```
 
 ### Fontlar ve global stiller

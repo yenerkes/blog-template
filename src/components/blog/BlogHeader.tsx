@@ -6,8 +6,8 @@ import { SearchDialogTrigger } from "./SearchDialog";
 export function BlogHeader() {
   const cta = blogConfig.header.cta;
   return (
-    <header className="border-b border-neutral-200/80 bg-blog-bg/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 shrink-0 border-b border-neutral-200/80 bg-blog-bg/90 backdrop-blur-md">
+      <div className="blog-container flex h-16 items-center justify-between gap-4">
         <BlogLogo />
         <nav className="flex items-center gap-2 sm:gap-3">
           <Link

@@ -4,10 +4,7 @@ import { blogConfig } from "@/config/blog.config";
 import { formatDate, formatReadingTime, tagQueryParam } from "@/lib/blog/format";
 import type { PostMeta } from "@/lib/blog/types";
 
-const fallbackCover = "/blog/covers/default.svg";
-
 export function ArticleHeader({ post }: { post: PostMeta }) {
-  const cover = post.cover ?? fallbackCover;
   const author = post.author ?? blogConfig.defaultAuthor;
   const primaryTag = post.tags?.[0];
 
@@ -15,12 +12,12 @@ export function ArticleHeader({ post }: { post: PostMeta }) {
     <header className="border-b border-neutral-200 pb-8">
       <Link
         href="/blog"
-        className="text-sm font-medium text-neutral-500 hover:text-neutral-900"
+        className="text-sm font-medium text-neutral-500 hover:text-neutral-900 lg:hidden"
       >
         ← {blogConfig.article.allArticlesLabel}
       </Link>
 
-      <div className="mt-6 lg:hidden">
+      <div className="mt-4 lg:mt-0">
         {primaryTag && (
           <Link
             href={`/blog?tag=${tagQueryParam(primaryTag)}`}
@@ -54,17 +51,6 @@ export function ArticleHeader({ post }: { post: PostMeta }) {
         )}
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span>{formatReadingTime(post.readingTime)}</span>
-      </div>
-
-      <div className="relative mt-8 aspect-[2/1] overflow-hidden rounded-2xl bg-neutral-100">
-        <Image
-          src={cover}
-          alt=""
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 768px"
-          priority
-        />
       </div>
     </header>
   );

@@ -7,7 +7,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
   const posts = getAllPostsMeta();
   return (
     <SearchDialogRoot posts={posts}>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-dvh flex-col">
         <BlogHeader />
         <main className="flex-1">{children}</main>
         <BlogFooter />

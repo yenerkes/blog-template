@@ -11,8 +11,9 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  html,
+  body {
+    @apply min-h-full;
   }
 
   body {
@@ -28,11 +29,16 @@
   }
 
   .blog-prose h2 {
-    @apply mt-12 scroll-mt-28 font-display text-2xl font-bold tracking-tight text-neutral-900;
+    @apply mt-12 scroll-mt-32 font-display text-2xl font-bold tracking-tight text-neutral-900;
   }
 
   .blog-prose h3 {
-    @apply mt-8 scroll-mt-28 font-display text-xl font-semibold text-neutral-900;
+    @apply mt-8 scroll-mt-32 font-display text-xl font-semibold text-neutral-900;
+  }
+
+  .blog-prose h2[id],
+  .blog-prose h3[id] {
+    @apply scroll-mt-32;
   }
 
   .blog-prose p {
@@ -81,5 +87,9 @@
 
   .blog-pill-active {
     @apply border-neutral-900 bg-neutral-900 text-white hover:border-neutral-900 hover:text-white;
+  }
+
+  .blog-container {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6;
   }
 }

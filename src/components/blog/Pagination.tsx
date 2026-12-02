@@ -28,7 +28,7 @@ export function Pagination({ page, totalPages, tag }: Props) {
 
   return (
     <nav
-      className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-12 sm:px-6"
+      className="blog-container flex items-center justify-center gap-2 py-12"
       aria-label="Pagination"
     >
       {page > 1 ? (

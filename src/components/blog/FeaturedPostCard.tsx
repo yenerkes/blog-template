@@ -13,7 +13,7 @@ export function FeaturedPostCard({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group mx-auto block max-w-6xl px-4 sm:px-6"
+      className="blog-container group block"
     >
       <article className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-shadow hover:shadow-md">
         <div className="grid md:grid-cols-[minmax(0,340px)_1fr]">

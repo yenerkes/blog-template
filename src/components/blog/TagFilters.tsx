@@ -18,7 +18,7 @@ export function TagFilters({ tags, activeTag }: Props) {
   const hiddenCount = Math.max(0, tags.length - limit);
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 pb-6 sm:px-6">
+    <div className="blog-container flex flex-wrap items-center gap-2 pb-6">
       <Link
         href="/blog"
         className={`blog-pill ${!activeTag ? "blog-pill-active" : ""}`}

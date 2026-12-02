@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
+import { parseFrontmatter } from "./frontmatter";
 import readingTime from "reading-time";
 import type { Post, PostFrontmatter, PostMeta } from "./types";
 import { blogConfig } from "@/config/blog.config";
@@ -12,7 +12,7 @@ function slugFromFilename(filename: string): string {
 }
 
 function parseMeta(filename: string, raw: string): PostMeta | null {
-  const { data, content } = matter(raw);
+  const { data, content } = parseFrontmatter(raw);
   const fm = data as PostFrontmatter;
   if (!fm.title || !fm.date) return null;
 
@@ -57,7 +57,7 @@ export function getPostBySlug(slug: string): Post | null {
     const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
     const meta = parseMeta(file, raw);
     if (meta?.slug === slug) {
-      const { content } = matter(raw);
+      const { content } = parseFrontmatter(raw);
       return { ...meta, content };
     }
   }

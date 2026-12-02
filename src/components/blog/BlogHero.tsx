@@ -3,7 +3,7 @@ import { HeroSearch } from "./SearchDialog";
 
 export function BlogHero() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_320px] lg:items-start lg:py-14">
+    <section className="blog-container grid gap-8 py-10 lg:grid-cols-[1fr_320px] lg:items-start lg:py-14">
       <div>
         <span className="inline-flex rounded-full bg-blog-accent-muted px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blog-accent">
           {blogConfig.eyebrow}

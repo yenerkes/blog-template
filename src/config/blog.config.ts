@@ -50,6 +50,7 @@ export const blogConfig = {
 
   article: {
     allArticlesLabel: "All articles",
+    tocTitle: "On this page",
     relatedTitle: "Related Reading",
     topicsTitle: "Topics",
     sidebar: {
